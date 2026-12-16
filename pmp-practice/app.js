@@ -48,7 +48,7 @@ function show(id){ ["home","quiz","result"].forEach(x=>document.getElementById(x
 
 function startQuiz(mode){
   const pool = shuffle(BANK);
-  const qs = mode==="daily" ? pool.slice(0,5) : pool.slice(0,180);
+  const qs = mode==="daily" ? pool.slice(0,5) : mode==="mock100" ? pool.slice(0,100) : pool.slice(0,180);
   session = { mode, qs, ans: Array(qs.length).fill(-1), flag: Array(qs.length).fill(false), idx: 0,
               left: qs.length*80, total: qs.length };
   showWrongOnly = false;
