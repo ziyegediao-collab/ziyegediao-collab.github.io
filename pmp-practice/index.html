@@ -2,194 +2,512 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PMP 刷题模拟 · ziyegediao</title>
+<meta name="description" content="自编 PMP 情景题：每日五题、100 题摸底、全真模拟 180 题。">
 <style>
-  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--good:#3fb950;--bad:#f85149;--warn:#d29922}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
-  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
-  h1{font-size:22px;margin:8px 0 4px}
-  .sub{color:var(--dim);font-size:14px;margin-bottom:24px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
-  .card h2{font-size:17px;margin:0 0 6px}
-  .card p{color:var(--dim);font-size:14px;margin:6px 0}
-  button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:15px;cursor:pointer}
-  button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-  button:disabled{opacity:.5;cursor:default}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--dim)}
-  .q-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-  .timer{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-  .timer.low{color:var(--bad)}
-  .bar{height:8px;background:#21262d;border-radius:4px;overflow:hidden;margin:12px 0}
-  .bar i{display:block;height:100%;background:var(--acc)}
-  .opt{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px;line-height:1.6}
-  .opt:hover{border-color:var(--acc)}
-  .opt.sel{border-color:var(--acc);background:rgba(88,166,255,.12)}
-  .grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .grid button{padding:6px 0;width:40px;font-size:13px}
-  .grid button.done{background:#21262d}
-  .grid button.flag{border:1px solid var(--warn);color:var(--warn)}
-  .grid button.cur{outline:2px solid var(--acc)}
-  .res-q{border-top:1px solid var(--line);padding:14px 0}
-  .res-q:first-child{border-top:0}
-  .ok{color:var(--good)} .no{color:var(--bad)}
-  .why{color:var(--dim);font-size:14px}
-  .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:#21262d;color:var(--dim);margin-left:6px}
-  details{margin-top:16px} summary{cursor:pointer;color:var(--acc)}
-  .note{font-size:13px;color:var(--dim)}
-  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:10px 0}
-  .step{border:1px solid var(--acc);border-radius:8px;padding:8px 12px;font-size:14px;background:rgba(88,166,255,.08);max-width:220px}
-  .step b{display:block;font-size:13px;color:var(--acc)}
-  .arr{align-self:center;padding:0 6px;color:var(--dim);font-size:18px}
-  .diag{margin-bottom:22px}
-  .diag h3{font-size:15px;margin:0 0 4px}
-  .diag p{font-size:13px}
-  .hidden{display:none}
+  :root{
+    --bg:#070b14; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+    --line:rgba(148,178,255,.16); --line2:rgba(148,178,255,.32);
+    --text:#eef2fb; --dim:#9aa7c2; --faint:#6b7794;
+    --acc:#5ea8ff; --acc2:#8b7bff; --cyan:#38e1c6;
+    --good:#3fd68f; --bad:#ff6b7a; --warn:#ffb84d;
+    --radius:20px;
+    --shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text); line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(94,168,255,.20), transparent 60%),
+      radial-gradient(760px 480px at -10% 12%, rgba(139,123,255,.16), transparent 60%),
+      radial-gradient(640px 420px at 50% 115%, rgba(56,225,198,.10), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:28px 16px 72px}
+  .hidden{display:none!important}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit}
+
+  /* ---------- 首页 ---------- */
+  .hero{padding:26px 4px 8px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;
+    color:var(--cyan);text-transform:uppercase;font-weight:600}
+  .eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+  h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:12px 0 10px;font-weight:800;letter-spacing:.01em}
+  h1 .grad{background:linear-gradient(92deg,#7cc0ff,#a78bff 55%,#38e1c6);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--dim);font-size:15px;margin:0;max-width:34em}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim);
+    border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;
+    backdrop-filter:blur(8px)}
+  .pill b{color:var(--text);font-variant-numeric:tabular-nums}
+
+  .modes{display:grid;grid-template-columns:1fr;gap:14px;margin:26px 0 18px}
+  @media(min-width:680px){.modes{grid-template-columns:repeat(3,1fr)}}
+  .mode{
+    position:relative;text-align:left;cursor:pointer;color:var(--text);
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px 18px;box-shadow:var(--shadow);
+    backdrop-filter:blur(14px);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+    overflow:hidden;width:100%;
+  }
+  .mode::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:var(--edge,linear-gradient(90deg,var(--acc),var(--acc2)));opacity:.9}
+  .mode:hover{transform:translateY(-3px);border-color:var(--line2);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(94,168,255,.12)}
+  .mode:active{transform:translateY(-1px) scale(.995)}
+  .mode .kicker{font-size:12px;letter-spacing:.18em;color:var(--faint);font-weight:600}
+  .mode h2{font-size:21px;margin:6px 0 6px;font-weight:750}
+  .mode p{color:var(--dim);font-size:13.5px;line-height:1.65;margin:0 0 16px;min-height:3.3em}
+  .mode .specs{display:flex;gap:14px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:13px}
+  .mode .spec b{display:block;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .mode .spec span{font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+  .mode .go{margin-top:16px;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:var(--acc)}
+  .mode .go i{font-style:normal;transition:transform .18s ease}
+  .mode:hover .go i{transform:translateX(4px)}
+  .mode.daily{--edge:linear-gradient(90deg,#38e1c6,#5ea8ff)}
+  .mode.baseline{--edge:linear-gradient(90deg,#5ea8ff,#8b7bff)}
+  .mode.mock{--edge:linear-gradient(90deg,#ffb84d,#ff6b7a)}
+  .mode.mock .go{color:var(--warn)}
+  .mode.daily .go{color:var(--cyan)}
+
+  .card{
+    background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;margin-bottom:16px;box-shadow:var(--shadow);
+    backdrop-filter:blur(14px);
+  }
+  .card>h2{font-size:17px;margin:0 0 4px;font-weight:720;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .card .note{color:var(--dim);font-size:13.5px;margin:4px 0 0}
+  .tag{font-size:11.5px;font-weight:500;color:var(--dim);border:1px solid var(--line);
+    border-radius:999px;padding:2px 10px;background:rgba(255,255,255,.03)}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;
+    padding:14px 10px;text-align:center}
+  .stat b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;
+    background:linear-gradient(92deg,#7cc0ff,#a78bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:12px;color:var(--faint)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{
+    appearance:none;border:0;cursor:pointer;border-radius:13px;
+    padding:12px 22px;font-size:15px;font-weight:650;color:#fff;
+    background:linear-gradient(92deg,#3d8bff,#7b61ff);
+    box-shadow:0 10px 26px rgba(70,110,255,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(70,110,255,.45), inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+  .btn.ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--line2);background:rgba(255,255,255,.07)}
+  .btn.warn-on{border-color:rgba(255,184,77,.55);color:var(--warn);background:rgba(255,184,77,.10)}
+  .btn.danger-ghost{color:var(--bad)}
+  .btn.danger-ghost:hover{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.08)}
+
+  /* 生词表 */
+  .gloss{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
+  @media(min-width:680px){.gloss{grid-template-columns:1fr 1fr;column-gap:28px}}
+  .gloss div{display:flex;gap:10px;padding:9px 2px;border-bottom:1px dashed rgba(148,178,255,.12);font-size:13.5px}
+  .gloss b{flex:0 0 auto;color:#a9ccff;font-weight:650}
+  .gloss span{color:var(--dim)}
+
+  /* 流程图解（折叠） */
+  details.diag{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);
+    margin-top:12px;overflow:hidden}
+  details.diag summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:680;font-size:15px;
+    display:flex;align-items:center;gap:12px}
+  details.diag summary::-webkit-details-marker{display:none}
+  details.diag summary .no{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-size:13px;font-weight:750;color:#0a1020;background:linear-gradient(135deg,#7cc0ff,#a78bff)}
+  details.diag summary .chev{margin-left:auto;color:var(--faint);transition:transform .2s ease;font-size:13px}
+  details.diag[open] summary .chev{transform:rotate(180deg)}
+  details.diag .body{padding:2px 18px 18px}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;margin:8px 0 4px}
+  .step{border:1px solid rgba(94,168,255,.35);border-radius:12px;padding:9px 13px;font-size:13.5px;
+    background:rgba(94,168,255,.08);max-width:230px;line-height:1.55}
+  .step b{display:block;font-size:12.5px;color:#8fc3ff;letter-spacing:.04em}
+  .arr{align-self:center;padding:0 7px;color:var(--faint);font-size:16px}
+  details.diag p{color:var(--dim);font-size:13.5px;margin:10px 0 0}
+  .foot{color:var(--faint);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.9}
+
+  /* ---------- 答题 ---------- */
+  .quiz-head{
+    position:sticky;top:10px;z-index:20;
+    background:rgba(10,15,28,.78);backdrop-filter:blur(16px) saturate(1.4);
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:14px 18px 12px;margin-bottom:16px;
+  }
+  .qh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .qh-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .qpos{font-weight:750;font-size:16px;font-variant-numeric:tabular-nums}
+  .qpos small{color:var(--faint);font-weight:500}
+  .dom-tag{font-size:12px;font-weight:650;color:#0a1020;border-radius:999px;padding:3px 12px;
+    background:linear-gradient(92deg,#7cc0ff,#a78bff)}
+  .mode-tag{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;line-height:1;
+    display:flex;align-items:baseline;gap:7px}
+  .timer small{font-size:11px;color:var(--faint);font-weight:550;letter-spacing:.14em}
+  .timer.low{color:var(--bad);animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.55}}
+  .bar{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:12px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--cyan),var(--acc),var(--acc2));
+    transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .qh-sub{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--faint);
+    font-variant-numeric:tabular-nums}
+  .qh-sub b{color:var(--dim);font-weight:650}
+  .qh-sub .flag-n b{color:var(--warn)}
+
+  .stem-card{padding:26px 22px 14px}
+  .stem{font-size:17px;line-height:1.85;font-weight:560;letter-spacing:.01em;margin:0 0 8px}
+  @media(max-width:480px){.stem{font-size:16px;line-height:1.8}}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+    background:rgba(255,255,255,.03);border:1.5px solid var(--line);color:var(--text);
+    border-radius:16px;padding:15px 16px;margin:12px 0;font-size:15.5px;line-height:1.7;
+    transition:border-color .15s ease,background .15s ease,transform .12s ease;
+  }
+  .opt:hover{border-color:var(--line2);background:rgba(94,168,255,.06)}
+  .opt:active{transform:scale(.992)}
+  .opt .badge{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:14px;font-weight:800;color:var(--dim);
+    border:1.5px solid var(--line2);background:rgba(255,255,255,.04);
+    transition:all .15s ease;margin-top:1px}
+  .opt.sel{border-color:var(--acc);background:linear-gradient(120deg,rgba(94,168,255,.16),rgba(139,123,255,.12));
+    box-shadow:0 0 0 1px var(--acc),0 10px 28px rgba(70,110,255,.22)}
+  .opt.sel .badge{color:#fff;border-color:transparent;
+    background:linear-gradient(135deg,#3d8bff,#7b61ff);
+    box-shadow:0 4px 14px rgba(70,110,255,.5)}
+  .opt .txt{flex:1;padding-top:3px}
+
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .actions .btn{flex:1;padding:14px 8px}
+  .actions .btn.main{flex:1.4}
+  .submit-row{margin-top:12px}
+  .submit-row .btn{width:100%;padding:15px;font-size:16px;
+    background:linear-gradient(92deg,#ff9a3d,#ff5f7a);box-shadow:0 12px 30px rgba(255,110,90,.32), inset 0 1px 0 rgba(255,255,255,.3)}
+  .quit{margin-top:14px;text-align:center}
+  .quit button{background:none;border:0;color:var(--faint);font-size:13px;cursor:pointer;padding:6px 10px}
+  .quit button:hover{color:var(--bad)}
+
+  details.gridbox{margin-top:18px;border:1px solid var(--line);border-radius:16px;
+    background:rgba(255,255,255,.03);overflow:hidden}
+  details.gridbox summary{cursor:pointer;list-style:none;padding:14px 18px;font-size:14px;font-weight:650;
+    display:flex;align-items:center;gap:10px;color:var(--dim)}
+  details.gridbox summary::-webkit-details-marker{display:none}
+  details.gridbox summary .chev{margin-left:auto;color:var(--faint);transition:transform .2s ease;font-size:12px}
+  details.gridbox[open] summary .chev{transform:rotate(180deg)}
+  .grid{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 18px}
+  .grid button{
+    width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:600;
+    font-variant-numeric:tabular-nums;color:var(--faint);
+    background:rgba(255,255,255,.03);border:1.5px solid var(--line);
+    transition:all .13s ease;position:relative;
+  }
+  .grid button:hover{border-color:var(--line2);color:var(--text)}
+  .grid button.done{color:#bfe3ff;background:rgba(94,168,255,.16);border-color:rgba(94,168,255,.45)}
+  .grid button.flag::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;
+    border-radius:50%;background:var(--warn);box-shadow:0 0 6px rgba(255,184,77,.9)}
+  .grid button.cur{outline:2px solid var(--acc);outline-offset:2px;color:#fff}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 18px 16px;font-size:12px;color:var(--faint)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px;
+    border:1.5px solid var(--line)}
+  .legend .l-done i{background:rgba(94,168,255,.3);border-color:rgba(94,168,255,.6)}
+  .legend .l-flag i{background:var(--warn);border-color:var(--warn);border-radius:50%;width:8px;height:8px}
+
+  /* ---------- 结果 ---------- */
+  .score-hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .ring{flex:0 0 auto;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:conic-gradient(var(--ring-c,#5ea8ff) calc(var(--p,0)*1%), rgba(255,255,255,.08) 0)}
+  .ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#0b1120;
+    box-shadow:inset 0 0 0 1px var(--line)}
+  .ring .in{position:relative;text-align:center;line-height:1.15}
+  .ring .in b{font-size:34px;font-weight:850;font-variant-numeric:tabular-nums}
+  .ring .in span{display:block;font-size:11.5px;color:var(--faint);letter-spacing:.1em;margin-top:2px}
+  .score-txt h1{font-size:27px;margin:0 0 6px}
+  .score-txt p{color:var(--dim);font-size:14px;margin:0}
+  .dom-row{display:grid;grid-template-columns:74px 1fr 92px;align-items:center;gap:14px;
+    padding:11px 0;border-bottom:1px dashed rgba(148,178,255,.12);font-size:14px}
+  .dom-row:last-child{border-bottom:0}
+  .dom-row .dn{font-weight:680}
+  .dom-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .dom-bar i{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,var(--cyan),var(--acc),var(--acc2))}
+  .dom-row .dv{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums;font-size:13.5px}
+  .dom-row .dv b{color:var(--text)}
+
+  .res-q{border-top:1px solid var(--line);padding:20px 2px}
+  .res-q:first-child{border-top:0;padding-top:4px}
+  .res-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .res-head .rn{font-weight:750;font-size:14.5px}
+  .verdict{font-size:12px;font-weight:750;border-radius:999px;padding:3px 12px}
+  .verdict.ok{color:#0a2016;background:linear-gradient(92deg,#3fd68f,#38e1c6)}
+  .verdict.no{color:#2b0d12;background:linear-gradient(92deg,#ff8a94,#ff6b7a)}
+  .verdict.skip{color:#2b1d05;background:linear-gradient(92deg,#ffc46b,#ffb84d)}
+  .res-q .rq{font-size:15.5px;line-height:1.8;font-weight:560;margin:0 0 10px}
+  .res-opt{display:flex;gap:11px;align-items:flex-start;border-radius:13px;padding:10px 13px;margin:7px 0;
+    font-size:14.5px;line-height:1.65;border:1.5px solid transparent;color:var(--dim)}
+  .res-opt .badge{flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+    font-size:12.5px;font-weight:800;border:1.5px solid var(--line2);color:var(--faint);margin-top:1px}
+  .res-opt.right{border-color:rgba(63,214,143,.5);background:rgba(63,214,143,.09);color:var(--text)}
+  .res-opt.right .badge{background:var(--good);border-color:transparent;color:#06281a}
+  .res-opt.mine{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.08);color:var(--text)}
+  .res-opt.mine .badge{background:var(--bad);border-color:transparent;color:#2b0d12}
+  .res-opt .mark{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:700;padding-top:4px}
+  .res-opt.right .mark{color:var(--good)} .res-opt.mine .mark{color:var(--bad)}
+  .why{margin:12px 0 0;font-size:13.5px;color:var(--dim);line-height:1.75;
+    background:rgba(94,168,255,.06);border-left:3px solid var(--acc);
+    border-radius:0 12px 12px 0;padding:11px 15px}
+  .why b{color:#8fc3ff}
+  .empty{text-align:center;color:var(--dim);padding:28px 0;font-size:15px}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <!-- ================= 首页 ================= -->
   <div id="home">
-    <h1>🧪 PMP 刷题模拟</h1>
-    <p class="sub">自编情景题，非 PMI 真题 · 练的是“最先做 vs 最好做”的判断和 4 小时耐力</p>
-    <div class="card">
-      <h2>📅 每日五题</h2>
-      <p>随机抽 5 道情景题，做完即时出分和解析，附本期生词。</p>
-      <div class="row"><button onclick="startQuiz('daily')">开始今日五题</button></div>
-    </div>
-    <div class="card">
-      <h2>⏱️ 全真模拟</h2>
-      <p>按真实考试节奏：每题 80 秒倒计时、可标记存疑、交卷后按人员 / 过程 / 敏捷 / 业务环境出正确率。</p>
-      <p id="bankInfo" class="note"></p>
-      <div class="row"><button onclick="startQuiz('mock100')">100 题限时摸底（约 133 分钟）</button><button class="ghost" onclick="startQuiz('mock')">开始 180 题全真模拟</button></div>
-    </div>
-    <div class="card" id="statsCard">
-      <h2>📊 我的记录 <span class="pill">存在本机浏览器</span></h2>
-      <p id="statsText">还没有记录，做完一套这里就有统计。</p>
-      <div class="row"><button class="ghost" onclick="clearStats()">清除记录</button></div>
-    </div>
-    <div class="card">
-      <h2>📖 生词表</h2>
-      <p class="note">做题时遇到不熟的词，先看这里，比括号插进题干里干净。</p>
-      <div id="glossary"></div>
-    </div>
-    <div class="card">
-      <h2>📊 流程图解</h2>
-      <p class="note">考试最爱考的流程，一张图讲清顺序和关键点。做题时卡住了，先回来对照这张图。</p>
-
-      <div class="diag">
-        <h3>1. 变更控制流程（逢变必走）</h3>
-        <div class="flow">
-          <div class="step"><b>提出</b>任何人提出变更请求</div><span class="arr">→</span>
-          <div class="step"><b>评估</b>对范围、进度、成本的影响</div><span class="arr">→</span>
-          <div class="step"><b>审批</b>变更控制委员会拍板</div><span class="arr">→</span>
-          <div class="step"><b>更新</b>获批后更新基准和文档</div><span class="arr">→</span>
-          <div class="step"><b>执行</b>通知团队按新基准干活</div>
-        </div>
-        <p>❌ 不能先斩后奏、事后补记录；被否决也要记录原因并告知提出人。评估是流程里面的一步：先提交正式请求、进入流程，再在流程里评估。完整版（含六步、CCB 和一道例题）见 <a href="./change-control.html">变更控制 · 一张图看懂 →</a></p>
+    <header class="hero">
+      <span class="eyebrow">PMP · 2027 年 3 月场</span>
+      <h1>PMP <span class="grad">刷题模拟</span></h1>
+      <p class="sub">自编情景题，非 PMI 真题。练的是「最先做 vs 最好做」的判断，和 4 小时坐得住的耐力。</p>
+      <div class="hero-meta">
+        <span class="pill">题库 <b id="bankCount">–</b> 道</span>
+        <span class="pill">每题 <b>80</b> 秒节奏</span>
+        <span class="pill">人员 / 过程 / 敏捷 / 业务环境</span>
       </div>
+    </header>
 
-      <div class="diag">
-        <h3>2. 项目五大过程组</h3>
-        <div class="flow">
-          <div class="step"><b>启动</b>定章程、识别干系人</div><span class="arr">→</span>
-          <div class="step"><b>规划</b>定范围、排进度、算预算</div><span class="arr">→</span>
-          <div class="step"><b>执行</b>带团队干活、管质量</div><span class="arr">→</span>
-          <div class="step"><b>监控</b>对照基准、管变更、控风险</div><span class="arr">→</span>
-          <div class="step"><b>收尾</b>验收、移交、总结教训</div>
-        </div>
-        <p>监控不是一个阶段，它贯穿全程；收尾哪怕项目提前终止也要走正式流程。完整版（含每组产出、收尾例题和 2026 年新大纲权重）见 <a href="./process-groups.html">五大过程组 · 一张图看懂 →</a></p>
-      </div>
+    <section class="modes">
+      <button class="mode daily" onclick="startQuiz('daily')">
+        <span class="kicker">DAILY · 热身</span>
+        <h2>每日五题</h2>
+        <p>随机抽 5 道情景题，做完即时出分和解析。通勤、午休，随手来一套。</p>
+        <span class="specs">
+          <span class="spec"><b>5</b><span>题量</span></span>
+          <span class="spec"><b>≈7 分钟</b><span>预计时长</span></span>
+        </span>
+        <span class="go">开始今日五题 <i>→</i></span>
+      </button>
 
-      <div class="diag">
-        <h3>3. 挣值判断（一句话记牢）</h3>
-        <div class="flow">
-          <div class="step"><b>PV 计划价值</b>到今天原计划该干的活</div><span class="arr">＋</span>
-          <div class="step"><b>EV 挣值</b>实际干完的活</div><span class="arr">＋</span>
-          <div class="step"><b>AC 实际成本</b>已经花的钱</div><span class="arr">＋</span>
-          <div class="step"><b>BAC 完工预算</b>整个项目一共要花多少钱</div>
-        </div>
-        <p>CPI = EV ÷ AC：小于 1 超支，大于 1 节约。SPI = EV ÷ PV：小于 1 落后，大于 1 提前。分子永远是 EV。完整版（含 EAC / ETC / VAC 和一道例题）见 <a href="./earned-value.html">挣值管理 · 一张图看懂 →</a></p>
-      </div>
+      <button class="mode baseline" onclick="startQuiz('baseline')">
+        <span class="kicker">BASELINE · 摸底</span>
+        <h2>100 题摸底</h2>
+        <p>随机 100 题、每题 80 秒、可标记存疑。测速度、耐力和哪一域最弱。</p>
+        <span class="specs">
+          <span class="spec"><b>100</b><span>题量</span></span>
+          <span class="spec"><b>≈2 小时 13 分</b><span>预计时长</span></span>
+        </span>
+        <span class="go">开始摸底 <i>→</i></span>
+      </button>
 
-      <div class="diag">
-        <h3>4. Sprint 循环</h3>
-        <div class="flow">
-          <div class="step"><b>规划会</b>定目标、拉取工作</div><span class="arr">→</span>
-          <div class="step"><b>每日站会</b>进展、计划、阻碍</div><span class="arr">→</span>
-          <div class="step"><b>开发工作</b>做出可用的增量</div><span class="arr">→</span>
-          <div class="step"><b>评审会</b>给干系人演示、拿反馈</div><span class="arr">→</span>
-          <div class="step"><b>回顾会</b>复盘流程、定改进行动</div><span class="arr">↻</span>
-          <div class="step"><b>下一个 Sprint</b></div>
-        </div>
-        <p>Sprint 长度固定，中途不延长；新需求要进 Sprint 得先评估对目标的影响、等量置换。完整版（含 DoD、插单规则和第 4 个 Sprint 那道例题）见 <a href="./sprint-cycle.html">Sprint 循环 · 一张图看懂 →</a></p>
-      </div>
+      <button class="mode mock" onclick="startQuiz('mock')">
+        <span class="kicker">MOCK · 全真</span>
+        <h2>全真模拟</h2>
+        <p>180 题、240 分钟真考节奏，可标记存疑，交卷按领域出正确率。</p>
+        <span class="specs">
+          <span class="spec"><b>180</b><span>题量</span></span>
+          <span class="spec"><b>4 小时</b><span>预计时长</span></span>
+        </span>
+        <span class="go">开始全真模拟 <i>→</i></span>
+      </button>
+    </section>
+    <p class="note" id="bankInfo" style="color:var(--faint);font-size:13px;margin:-4px 2px 18px"></p>
 
-      <div class="diag">
-        <h3>5. 风险管理流程</h3>
-        <div class="flow">
-          <div class="step"><b>识别</b>找出风险</div><span class="arr">→</span>
-          <div class="step"><b>登记</b>立刻记入风险登记册</div><span class="arr">→</span>
-          <div class="step"><b>分析</b>概率 × 影响排优先级</div><span class="arr">→</span>
-          <div class="step"><b>应对</b>规避 / 转移 / 减轻 / 接受</div><span class="arr">→</span>
-          <div class="step"><b>执行</b>触发条件到了就动手</div><span class="arr">→</span>
-          <div class="step"><b>监控</b>盯效果、盯次生风险</div>
-        </div>
-        <p>高概率高影响要主动应对；应对失效了就重新评估、更新登记册、制定新策略。完整版（含四种应对、触发条件和一道例题）见 <a href="./risk-management.html">风险管理 · 一张图看懂 →</a></p>
-      </div>
+    <section class="card" id="statsCard">
+      <h2>我的记录 <span class="tag">存在本机浏览器</span></h2>
+      <div id="statsBody"></div>
+      <div class="row"><button class="btn ghost danger-ghost" onclick="clearStats()">清除记录</button></div>
+    </section>
 
-      <div class="diag">
-        <h3>6. 冲突与干系人问题处理顺序</h3>
-        <div class="flow">
-          <div class="step"><b>了解</b>私下了解诉求和原因</div><span class="arr">→</span>
-          <div class="step"><b>协商</b>围绕共同目标引导协商</div><span class="arr">→</span>
-          <div class="step"><b>调整</b>改沟通方式或参与计划</div><span class="arr">→</span>
-          <div class="step"><b>跟进</b>确认问题真的解决</div>
-        </div>
-        <p>升级、投票、调离、施压都是最后手段，考试里一上来就选这些基本都是错的。完整版（含五种处理方式和一道例题）见 <a href="./conflict-stakeholder.html">冲突与干系人问题 · 一张图看懂 →</a></p>
-      </div>
+    <section class="card">
+      <h2>生词表</h2>
+      <p class="note">做题时遇到不熟的词，先看这里 —— 比把解释括号插进题干里干净。</p>
+      <div class="gloss" id="glossary"></div>
+    </section>
 
-      <div class="diag">
-        <h3>7. 预期货币价值 EMV（一张算账卡）</h3>
-        <div class="flow">
-          <div class="step"><b>列方案</b>不做 / 方案 A / 方案 B / 两个都上</div><span class="arr">→</span>
-          <div class="step"><b>算总成本</b>花的钱 + 剩下概率 × 出事损失</div><span class="arr">→</span>
-          <div class="step"><b>比大小</b>四个都算完，选最低的</div>
+    <section class="card">
+      <h2>流程图解</h2>
+      <p class="note">考试最爱考的流程，一张图讲清顺序和关键点。做题卡住了，先回来对照。</p>
+
+      <details class="diag">
+        <summary><span class="no">1</span>变更控制流程（逢变必走）<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>提出</b>任何人提出变更请求</div><span class="arr">→</span>
+            <div class="step"><b>评估</b>对范围、进度、成本的影响</div><span class="arr">→</span>
+            <div class="step"><b>审批</b>变更控制委员会拍板</div><span class="arr">→</span>
+            <div class="step"><b>更新</b>获批后更新基准和文档</div><span class="arr">→</span>
+            <div class="step"><b>执行</b>通知团队按新基准干活</div>
+          </div>
+          <p>不能先斩后奏、事后补记录；被否决也要记录原因并告知提出人。评估是流程里面的一步：先提交正式请求、进入流程，再在流程里评估。完整版（含六步、CCB 和一道例题）见 <a href="./change-control.html">变更控制 · 一张图看懂 →</a></p>
         </div>
-        <p>“最保险”不是算法，概率压得最低的方案往往花钱最多；“两个都上”几乎总是全场最贵。完整版（含四步算账法和两道错题的完整算账）见 <a href="./emv.html">预期货币价值 · 一张算账卡 →</a></p>
-      </div>
-    </div>
+      </details>
+
+      <details class="diag">
+        <summary><span class="no">2</span>项目五大过程组<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>启动</b>定章程、识别干系人</div><span class="arr">→</span>
+            <div class="step"><b>规划</b>定范围、排进度、算预算</div><span class="arr">→</span>
+            <div class="step"><b>执行</b>带团队干活、管质量</div><span class="arr">→</span>
+            <div class="step"><b>监控</b>对照基准、管变更、控风险</div><span class="arr">→</span>
+            <div class="step"><b>收尾</b>验收、移交、总结教训</div>
+          </div>
+          <p>监控不是一个阶段，它贯穿全程；收尾哪怕项目提前终止也要走正式流程。完整版（含每组产出、收尾例题和 2026 年新大纲权重）见 <a href="./process-groups.html">五大过程组 · 一张图看懂 →</a></p>
+        </div>
+      </details>
+
+      <details class="diag">
+        <summary><span class="no">3</span>挣值判断（一句话记牢）<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>PV 计划价值</b>到今天原计划该干的活</div><span class="arr">＋</span>
+            <div class="step"><b>EV 挣值</b>实际干完的活</div><span class="arr">＋</span>
+            <div class="step"><b>AC 实际成本</b>已经花的钱</div><span class="arr">＋</span>
+            <div class="step"><b>BAC 完工预算</b>整个项目一共要花多少钱</div>
+          </div>
+          <p>CPI = EV ÷ AC：小于 1 超支，大于 1 节约。SPI = EV ÷ PV：小于 1 落后，大于 1 提前。分子永远是 EV。完整版（含 EAC / ETC / VAC 和一道例题）见 <a href="./earned-value.html">挣值管理 · 一张图看懂 →</a></p>
+        </div>
+      </details>
+
+      <details class="diag">
+        <summary><span class="no">4</span>Sprint 循环<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>规划会</b>定目标、拉取工作</div><span class="arr">→</span>
+            <div class="step"><b>每日站会</b>进展、计划、阻碍</div><span class="arr">→</span>
+            <div class="step"><b>开发工作</b>做出可用的增量</div><span class="arr">→</span>
+            <div class="step"><b>评审会</b>给干系人演示、拿反馈</div><span class="arr">→</span>
+            <div class="step"><b>回顾会</b>复盘流程、定改进行动</div><span class="arr">↻</span>
+            <div class="step"><b>下一个 Sprint</b></div>
+          </div>
+          <p>Sprint 长度固定，中途不延长；新需求要进 Sprint 得先评估对目标的影响、等量置换。完整版（含 DoD、插单规则和第 4 个 Sprint 那道例题）见 <a href="./sprint-cycle.html">Sprint 循环 · 一张图看懂 →</a></p>
+        </div>
+      </details>
+
+      <details class="diag">
+        <summary><span class="no">5</span>风险管理流程<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>识别</b>找出风险</div><span class="arr">→</span>
+            <div class="step"><b>登记</b>立刻记入风险登记册</div><span class="arr">→</span>
+            <div class="step"><b>分析</b>概率 × 影响排优先级</div><span class="arr">→</span>
+            <div class="step"><b>应对</b>规避 / 转移 / 减轻 / 接受</div><span class="arr">→</span>
+            <div class="step"><b>执行</b>触发条件到了就动手</div><span class="arr">→</span>
+            <div class="step"><b>监控</b>盯效果、盯次生风险</div>
+          </div>
+          <p>高概率高影响要主动应对；应对失效了就重新评估、更新登记册、制定新策略。完整版（含四种应对、触发条件和一道例题）见 <a href="./risk-management.html">风险管理 · 一张图看懂 →</a></p>
+        </div>
+      </details>
+
+      <details class="diag">
+        <summary><span class="no">6</span>冲突与干系人问题处理顺序<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>了解</b>私下了解诉求和原因</div><span class="arr">→</span>
+            <div class="step"><b>协商</b>围绕共同目标引导协商</div><span class="arr">→</span>
+            <div class="step"><b>调整</b>改沟通方式或参与计划</div><span class="arr">→</span>
+            <div class="step"><b>跟进</b>确认问题真的解决</div>
+          </div>
+          <p>升级、投票、调离、施压都是最后手段，考试里一上来就选这些基本都是错的。完整版（含五种处理方式和一道例题）见 <a href="./conflict-stakeholder.html">冲突与干系人问题 · 一张图看懂 →</a></p>
+        </div>
+      </details>
+
+      <details class="diag">
+        <summary><span class="no">7</span>预期货币价值 EMV（一张算账卡）<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="flow">
+            <div class="step"><b>列方案</b>不做 / 方案 A / 方案 B / 两个都上</div><span class="arr">→</span>
+            <div class="step"><b>算总成本</b>花的钱 + 剩下概率 × 出事损失</div><span class="arr">→</span>
+            <div class="step"><b>比大小</b>四个都算完，选最低的</div>
+          </div>
+          <p>「最保险」不是算法，概率压得最低的方案往往花钱最多；「两个都上」几乎总是全场最贵。完整版（含四步算账法和两道错题的完整算账）见 <a href="./emv.html">预期货币价值 · 一张算账卡 →</a></p>
+        </div>
+      </details>
+    </section>
+
+    <p class="foot">ziyegediao.is-a.dev · 自编练习题，与 PMI 官方无关<br>题库持续扩充，聊天里的每日五题会自动同步进来</p>
   </div>
 
+  <!-- ================= 答题 ================= -->
   <div id="quiz" class="hidden">
-    <div class="q-meta">
-      <span><span id="qPos"></span> <span class="tag" id="qDom"></span></span>
-      <span class="timer" id="timer"></span>
+    <div class="quiz-head">
+      <div class="qh-top">
+        <div class="qh-left">
+          <span class="qpos" id="qPos"></span>
+          <span class="dom-tag" id="qDom"></span>
+          <span class="mode-tag" id="qMode"></span>
+        </div>
+        <span class="timer" id="timer"><small>剩余</small><span id="timerVal">--:--</span></span>
+      </div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="qh-sub">
+        <span>已答 <b id="nDone">0</b></span>
+        <span>未答 <b id="nTodo">0</b></span>
+        <span class="flag-n">标记存疑 <b id="nFlag">0</b></span>
+      </div>
     </div>
-    <div class="bar"><i id="prog"></i></div>
-    <div class="card">
-      <div id="qStem" style="font-size:16px"></div>
+
+    <div class="card stem-card">
+      <p class="stem" id="qStem"></p>
       <div id="opts"></div>
     </div>
-    <div class="row">
-      <button class="ghost" id="prevBtn" onclick="move(-1)">上一题</button>
-      <button class="ghost" id="flagBtn" onclick="toggleFlag()">🚩 标记存疑</button>
-      <button id="nextBtn" onclick="move(1)">下一题</button>
+
+    <div class="actions">
+      <button class="btn ghost" id="prevBtn" onclick="move(-1)">← 上一题</button>
+      <button class="btn ghost" id="flagBtn" onclick="toggleFlag()">标记存疑</button>
+      <button class="btn main" id="nextBtn" onclick="move(1)">下一题 →</button>
     </div>
-    <div class="grid" id="grid"></div>
-    <div class="row"><button onclick="submitQuiz()">交卷</button></div>
+    <div class="submit-row"><button class="btn" onclick="submitQuiz()">交卷</button></div>
+
+    <details class="gridbox" id="gridBox">
+      <summary>题号总览 · 点题号跳转<span class="chev">▾</span></summary>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span class="l-done"><i></i>已答</span>
+        <span class="l-flag"><i></i>标记存疑</span>
+        <span>描边 = 当前题</span>
+      </div>
+    </details>
+
+    <div class="quit"><button onclick="quitQuiz()">放弃本套，回首页</button></div>
   </div>
 
+  <!-- ================= 结果 ================= -->
   <div id="result" class="hidden">
-    <h1 id="scoreTitle"></h1>
-    <div class="card" id="domBreak"></div>
-    <div class="row">
-      <button class="ghost" onclick="filterWrong(this)">只看错题</button>
-      <button onclick="backHome()">回首页</button>
+    <section class="card">
+      <div class="score-hero">
+        <div class="ring" id="scoreRing">
+          <div class="in"><b id="scorePct">–</b><span>正确率</span></div>
+        </div>
+        <div class="score-txt">
+          <h1 id="scoreTitle"></h1>
+          <p id="scoreSub"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>分领域正确率</h2>
+      <div id="domBreak"></div>
+    </section>
+
+    <div class="row" style="margin:0 0 16px">
+      <button class="btn ghost" id="wrongBtn" onclick="filterWrong(this)">只看错题</button>
+      <button class="btn" onclick="backHome()">回首页</button>
     </div>
-    <div class="card"><div id="resList"></div></div>
+
+    <section class="card"><div id="resList"></div></section>
   </div>
 </div>
 <script src="questions.js"></script>
