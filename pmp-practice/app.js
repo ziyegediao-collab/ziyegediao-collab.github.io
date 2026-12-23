@@ -65,9 +65,47 @@ function renderHome(){
   show("home");
 }
 
+
+// ECO 2026 权重：人员 33% / 过程 41% / 业务环境 26%。
+// 100 题摸底与全真模拟按此比例分层抽题；某领域题量不足时，
+// 用敏捷/混合题作补充池填满（按其 d 标签计分），再不够才用剩余题补。
+const ECO_WEIGHTS = { "人员": 0.33, "过程": 0.41, "业务环境": 0.26 };
+function drawQuestions(mode, count){
+  const n = Math.min(count, BANK.length);
+  if (mode === "daily") return shuffle(BANK).slice(0, n);
+  const targets = {};
+  let assigned = 0;
+  Object.keys(ECO_WEIGHTS).forEach(d=>{
+    targets[d] = Math.round(n * ECO_WEIGHTS[d]); assigned += targets[d];
+  });
+  targets["业务环境"] += n - assigned; // 舍入差归业务环境，保证总数
+  const used = new Set(), picked = [];
+  Object.keys(ECO_WEIGHTS).forEach(d=>{
+    shuffle(BANK.filter(q=>q.d===d)).slice(0, targets[d]).forEach(q=>{ used.add(q); picked.push(q); });
+  });
+  if (picked.length < n) {
+    shuffle(BANK.filter(q=>(q.d==="敏捷"||q.d==="混合") && !used.has(q)))
+      .slice(0, n - picked.length).forEach(q=>{ used.add(q); picked.push(q); });
+  }
+  if (picked.length < n) {
+    shuffle(BANK.filter(q=>!used.has(q))).slice(0, n - picked.length)
+      .forEach(q=>{ used.add(q); picked.push(q); });
+  }
+  return shuffle(picked);
+}
+function ecoNoteText(qs){
+  const c = {};
+  qs.forEach(q=>{ c[q.d] = (c[q.d]||0) + 1; });
+  const parts = ["人员","过程","敏捷","业务环境","混合"].filter(d=>c[d])
+    .map(d=>d+" "+c[d]+" 道").join(" · ");
+  return "本套抽题构成：" + parts + "。对照 ECO 2026 权重（人员 33% / 过程 41% / 业务环境 26%）：" +
+    "已按比例优先从三大领域抽取，领域题量不足部分由敏捷/混合题补充；" +
+    "真考中敏捷题分布于三大领域内，本模拟分数作耐力与方向参考，不等同真考权重分。";
+}
+
 function startQuiz(mode){
   const conf = MODES[mode] || MODES.daily;
-  const qs = shuffle(BANK).slice(0, Math.min(conf.count, BANK.length));
+  const qs = drawQuestions(mode, conf.count);
   session = { mode, label: conf.label, qs,
               ans: Array(qs.length).fill(-1), flag: Array(qs.length).fill(false),
               idx: 0, left: qs.length * SECONDS_PER_Q, total: qs.length,
@@ -160,6 +198,7 @@ function submitQuiz(timeout){
       '<span class="dom-bar"><i style="width:'+p+'%"></i></span>'+
       '<span class="dv"><b>'+p+'%</b> · '+v.r+'/'+v.t+'</span></div>';
   }).join("");
+  const ecoEl = $("ecoNote"); if (ecoEl) ecoEl.textContent = session.mode === "daily" ? "" : ecoNoteText(qs);
   $("wrongBtn").textContent = "只看错题";
   renderResList();
   const s = loadStats();
